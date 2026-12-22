@@ -1,0 +1,71 @@
+name: Network Automation CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff
+
+      - name: Run lint checks
+        run: ruff check .
+
+      - name: Validate Python syntax
+        run: python -m compileall -q Network_Connect_CI.py
+
+      - name: Validate JSON inventory
+        run: python -m json.tool devices.json
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-automation
+          path: |
+            Network_Connect_CI.py
+            requirements.txt
+            devices.json
+          if-no-files-found: error
+
+  deploy-demo:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: network-automation
+          path: ./release
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r ./release/requirements.txt
+
+      - name: Validate release
+        working-directory: ./release
+        run: |
+          python -m compileall -q Network_Connect_CI.py
+          python -m json.tool devices.json
+          python -c "import netmiko; print('Netmiko ready')"
