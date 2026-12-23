@@ -4,6 +4,8 @@ import os
 
 from netmiko import ConnectHandler
 from netmiko.exceptions import NetmikoAuthenticationException, NetmikoTimeoutException
+
+
 def main():
     username = os.environ["NETMIKO_USERNAME"]
     password = os.environ["NETMIKO_PASSWORD"]
