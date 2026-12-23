@@ -19,7 +19,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt ruff
+        run: pip install -r requirements.txt ruff pytest
 
       - name: Run lint checks
         run: ruff check .
@@ -29,7 +29,8 @@ jobs:
 
       - name: Validate JSON inventory
         run: python -m json.tool devices.json
-
+      - name: Run unit tests
+        run: python -m pytest -v
   package:
     needs: test
     runs-on: ubuntu-latest
