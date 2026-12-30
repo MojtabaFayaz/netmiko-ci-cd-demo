@@ -135,8 +135,6 @@ docker run --network none \
 
 The Docker image was successfully built and tested in an isolated container. The application loaded the device inventory and handled connection timeouts as expected.
 
-Live network device connectivity and SNMP configuration changes have not yet been validated.
-
 ### Next Steps
 
 - Integrate Docker build and testing into GitHub Actions.
