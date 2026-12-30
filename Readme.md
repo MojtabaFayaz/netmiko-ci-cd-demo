@@ -101,6 +101,48 @@ Live-device deployment and Netmiko unit tests are outside the current public pip
 
 ## Author
 
+## Docker Setup and Usage
+
+The Netmiko automation project has been containerised using Docker to provide a consistent, portable and reproducible execution environment.
+
+### Build the Docker Image
+
+```bash
+docker build -t netmiko-demo .
+```
+
+### Run an Isolated Test
+
+```bash
+docker run --network none \
+  -e NETMIKO_USERNAME=demo \
+  -e NETMIKO_PASSWORD=demo \
+  -e APPLY_CHANGES=no \
+  netmiko-demo
+```
+
+### Key Features
+
+- Lightweight Python 3.13 Slim base image.
+- Automated dependency installation.
+- Environment variables for credentials.
+- No hardcoded credentials in the Dockerfile.
+- JSON-based network device inventory.
+- Connection timeout and exception handling.
+- Reproducible containerised execution.
+
+### Validation
+
+The Docker image was successfully built and tested in an isolated container. The application loaded the device inventory and handled connection timeouts as expected.
+
+Live network device connectivity and SNMP configuration changes have not yet been validated.
+
+### Next Steps
+
+- Integrate Docker build and testing into GitHub Actions.
+- Validate connectivity against lab network devices.
+- Automate image publishing through a container registry.
+
 **Mojtaba Fayaz**
 
 Principal Data Centre Engineer
