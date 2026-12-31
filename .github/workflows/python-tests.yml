@@ -70,3 +70,10 @@ jobs:
           python -m compileall -q Network_Connect_CI.py
           python -m json.tool devices.json
           python -c "import netmiko; print('Netmiko ready')"
+  docker-build:
+     needs: test
+     runs-on: ubuntu-latest
+     steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t netmiko-demo:latest .
