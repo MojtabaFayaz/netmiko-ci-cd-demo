@@ -77,3 +77,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Docker image
         run: docker build -t netmiko-demo:latest .
+      - name: Docker smoke test
+        run: docker run --rm netmiko-demo:latest python -c "import netmiko; print('Netmiko ready')"
