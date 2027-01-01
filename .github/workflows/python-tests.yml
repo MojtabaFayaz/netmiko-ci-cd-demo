@@ -73,9 +73,24 @@ jobs:
   docker-build:
      needs: test
      runs-on: ubuntu-latest
+     permissions:
+       contents: read
+       packages: write
      steps:
       - uses: actions/checkout@v4
       - name: Build Docker image
         run: docker build -t netmiko-demo:latest .
       - name: Docker smoke test
         run: docker run --rm netmiko-demo:latest python -c "import netmiko; print('Netmiko ready')"
+      - name: Login to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag and push Docker image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker tag netmiko-demo:latest ghcr.io/mojtabafayaz/netmiko-demo:latest
+          docker push ghcr.io/mojtabafayaz/netmiko-demo:latest
